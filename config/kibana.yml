@@ -1,0 +1,20 @@
+# Kibana config for LOCAL DEVELOPMENT ONLY.
+# Copy to <kibana>/config/kibana.yml (scripts/start_stack.sh does this for you).
+#
+# The encryption keys are read from environment variables (see .env.example) so
+# they are never committed. Generate your own with:
+#   <kibana>/bin/kibana-encryption-keys generate
+
+server.host: "127.0.0.1"
+server.port: 5601
+
+elasticsearch.hosts: ["${ES_HOST}"]
+
+xpack.encryptedSavedObjects.encryptionKey: "${KIBANA_ENCRYPTED_SAVED_OBJECTS_KEY}"
+xpack.reporting.encryptionKey: "${KIBANA_REPORTING_KEY}"
+xpack.security.encryptionKey: "${KIBANA_SECURITY_KEY}"
+
+telemetry.optIn: false
+telemetry.allowChangingOptInStatus: false
+# Security is intentionally off in this local dev setup; don't nag about it.
+xpack.security.showInsecureClusterWarning: false

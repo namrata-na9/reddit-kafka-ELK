@@ -1,0 +1,19 @@
+# Elasticsearch config for LOCAL DEVELOPMENT ONLY.
+# Copy to <elasticsearch>/config/elasticsearch.yml (scripts/start_stack.sh does this for you).
+#
+# Security is disabled so Logstash and Kibana can connect without certificates.
+# Never expose a node configured like this to a network.
+
+cluster.name: reddit-ner
+node.name: reddit-ner-node-1
+
+# Single node: no cluster discovery / master election needed.
+discovery.type: single-node
+
+network.host: 127.0.0.1
+http.port: 9200
+
+xpack.security.enabled: false
+xpack.security.enrollment.enabled: false
+xpack.security.http.ssl.enabled: false
+xpack.security.transport.ssl.enabled: false
